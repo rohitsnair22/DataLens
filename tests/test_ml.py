@@ -222,7 +222,8 @@ def test_invalid_selections(client):
         forecasting(d, c, lambda s: None)
 
 
-def test_small_empty_constant_and_imbalanced():
+def test_small_empty_constant_and_imbalanced(tmp_path, monkeypatch):
+    monkeypatch.setattr(settings, 'DB', tmp_path / 'workspace.sqlite3')
     d, c = config("House prices")
     from backend.app.services.ml_jobs import validate
 
