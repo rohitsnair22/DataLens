@@ -1,6 +1,11 @@
 name: DataLens native builds
 on:
   workflow_dispatch:
+    inputs:
+      verified_run:
+        description: 'Optional successful native build run ID to assemble into the existing draft'
+        required: false
+        type: string
   pull_request:
   push:
     tags: ['v1.0.0']
@@ -8,6 +13,7 @@ permissions:
   contents: read
 jobs:
   build:
+    if: inputs.verified_run == ''
     strategy:
       fail-fast: false
       matrix:
@@ -55,27 +61,15 @@ jobs:
             release/v1.0.0/*.deb
             release/v1.0.0/SHA256SUMS.txt
   prepare:
-    needs: build
-    if: startsWith(github.ref, 'refs/tags/v')
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.verified_run != ''
     runs-on: ubuntu-24.04
     permissions:
+      actions: read
       contents: write
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
-      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
-        with:
-          pattern: DataLens-*
-          path: release/v1.0.0
-          merge-multiple: true
-      - name: Verify every required installer before creating the draft
-        working-directory: release/v1.0.0
-        run: |
-          for asset in DataLens-Setup-v1.0.0-x64.exe DataLens-v1.0.0-mac-{arm64,x64}.dmg DataLens-v1.0.0-linux-x86_64.AppImage DataLens-v1.0.0-linux-amd64.deb; do
-            test -s "$asset"
-          done
-          python3 ../../scripts/checksums.py .
-          sha256sum --check SHA256SUMS.txt
-      - name: Prepare draft for owner review
+      - name: Verify installers and attach them to the draft
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release create "$GITHUB_REF_NAME" --verify-tag --draft --title "DataLens v1.0.0 â€” Initial Public Release" --notes-file docs/release-notes.md release/v1.0.0/*
+          VERIFIED_RUN: ${{ inputs.verified_run }}
+        run: python3 scripts/prepare-draft.py
