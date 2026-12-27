@@ -19,18 +19,8 @@ On macOS or Linux run the same commands using `.venv/bin/python`. The build crea
 
 Electron starts the service on a kernel-assigned loopback port and waits for a private health check. Its sandboxed window loads local assets from that origin. The main process attaches a fresh session token and blocks external network requests. The application exposes no preload bridge. The server watches its parent pipe for closure. The SQLite database and bounded application log live under the OS user-data directory. No signing keys are configured.
 
-## First publication (owner approval required)
+## Published v1.0.0
 
-Use the existing repository at https://github.com/rohitsnair22/DataLens. If credentials need renewal use Git Credential Manager's browser flow, or install GitHub CLI and run `gh auth login --hostname github.com --web`. Never share credentials in issues or chat.
+The [release](https://github.com/rohitsnair22/DataLens/releases/tag/v1.0.0) points to commit 944ee0f3. Its Windows installer is the existing locally installed and tested binary. The macOS and Linux installers came from the [successful native build](https://github.com/rohitsnair22/DataLens/actions/runs/52065981918). A [separate assembly job](https://github.com/rohitsnair22/DataLens/actions/runs/52094861924) verified and attached those outputs and their checksums to the draft before publication. GitHub provides source archives for the release tag.
 
-Before pushing, verify `git remote -v` and `git ls-remote --heads origin`. If main already exists, fetch and integrate it before proceeding. Never force-push. For an empty destination, review the staged source and create the initial commit:
-
-```powershell
-git add -- .github backend data/samples desktop docs frontend scripts tests .env.example .gitignore README.md LICENSE CHANGELOG.md CONTRIBUTING.md SECURITY.md CODE_OF_CONDUCT.md setup.bat start.bat
-git diff --cached --stat
-git diff --cached --check
-git commit -m "Prepare DataLens 1.0.0"
-git push -u origin main
-```
-
-After the approved source push, use Actions → DataLens native builds → Run workflow on main, or `gh workflow run build.yml --ref main`. Download and test each native artifact on a matching machine. Confirm the third-party notices, compatibility claims and signatures. Following explicit authorization to prepare the release, run `git tag -a v1.0.0 -m "DataLens 1.0.0"` and `git push origin v1.0.0`. The workflow requires all four native builds to pass before assembling checksums and a draft release. Review that draft's five installer assets, checksums and notes. Publish through GitHub Releases or `gh release edit v1.0.0 --draft=false` only after final approval. GitHub generates source archives from the tag.
+To run native checks on a new revision, select **Actions → DataLens native builds → Run workflow** on main and leave the optional build run ID empty. The artifact-only mode accepts a successful native run ID, requires an existing unpublished draft for the configured version, and checks installer names, package formats and digests. Prepare a new version, reviewed Windows checksum and draft for a future release. The public v1.0.0 assets are already distributed.

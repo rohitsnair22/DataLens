@@ -10,7 +10,15 @@ DataLens is a local analytics workspace for inspecting tabular files. Import a d
 
 ## Desktop downloads
 
-DataLens v1.0.0 is in release preparation. Windows x64, macOS ARM64 and Intel, and Linux x64 are the packaging targets. Downloads will appear here after the corresponding installers have been verified and published.
+[Latest release](https://github.com/rohitsnair22/DataLens/releases/latest) · [SHA-256 checksums](https://github.com/rohitsnair22/DataLens/releases/download/v1.0.0/SHA256SUMS.txt)
+
+| Platform | Installer | Size |
+| --- | --- | ---: |
+| Windows x64 | [DataLens-Setup-v1.0.0-x64.exe](https://github.com/rohitsnair22/DataLens/releases/download/v1.0.0/DataLens-Setup-v1.0.0-x64.exe) | 217.8 MB |
+| macOS Apple Silicon | [DataLens-v1.0.0-mac-arm64.dmg](https://github.com/rohitsnair22/DataLens/releases/download/v1.0.0/DataLens-v1.0.0-mac-arm64.dmg) | 211.1 MB |
+| macOS Intel | [DataLens-v1.0.0-mac-x64.dmg](https://github.com/rohitsnair22/DataLens/releases/download/v1.0.0/DataLens-v1.0.0-mac-x64.dmg) | 223.6 MB |
+| Linux x64 AppImage | [DataLens-v1.0.0-linux-x86_64.AppImage](https://github.com/rohitsnair22/DataLens/releases/download/v1.0.0/DataLens-v1.0.0-linux-x86_64.AppImage) | 263.5 MB |
+| Linux amd64 Debian package | [DataLens-v1.0.0-linux-amd64.deb](https://github.com/rohitsnair22/DataLens/releases/download/v1.0.0/DataLens-v1.0.0-linux-amd64.deb) | 204.3 MB |
 
 Developed by [Rohit S Nair](https://github.com/rohitsnair22). DataLens is free and open source. No account, telemetry, subscription or external AI service is required.
 
@@ -133,6 +141,6 @@ The tests use a temporary SQLite database. They cover all three import formats, 
 
 ## Desktop verification and licensing
 
-The Windows x64 installer has been built locally. Native macOS and Linux build configurations are prepared. See the [release verification record](docs/release-status.md) for the tested platform, remaining checks and known limits.
+The Windows x64 installer passed installation and removal checks. Both native macOS architectures and Linux x64 passed packaged-service checks. See the [release verification record](docs/release-status.md) for the tested platform, remaining checks and known limits.
 
 DataLens source carries the existing [MIT license](LICENSE). Bundled libraries retain their upstream licenses. The [third-party notices guide](docs/third-party.md) identifies the notices shipped with desktop builds.

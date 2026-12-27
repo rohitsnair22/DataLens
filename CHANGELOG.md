@@ -1,6 +1,6 @@
 # Changelog
 
-## 1.0.0 · initial release candidate
+## 1.0.0 · initial public release
 
 - Local CSV, XLSX and JSON import with profiling and quality checks.
 - Reversible cleaning, saved versions and exports.

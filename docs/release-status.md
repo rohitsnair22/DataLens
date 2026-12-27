@@ -1,8 +1,8 @@
 # DataLens 1.0.0 release verification
 
-## Candidate status
+## Published release
 
-Reports, desktop conversion, Windows packaging and local repository preparation are implemented. The Windows x64 installer runs on the development computer. Native macOS and Linux installers and their installation checks are pending. Publication requires the owner's approval. No files, tags, workflows or releases have been sent to GitHub.
+DataLens v1.0.0 was published from commit 944ee0f3. Five installers and the checksum manifest are available on the [official release](https://github.com/rohitsnair22/DataLens/releases/tag/v1.0.0).
 
 ## Evidence
 
@@ -18,19 +18,12 @@ Reports, desktop conversion, Windows packaging and local repository preparation 
 | Uninstallation | Normal silent per-user uninstall removed the test executable. The separately stored test database retained its SHA-256 digest. No installed backend remained running after window exit. |
 | Offline scope | The packaged window restricted HTTP traffic to its private loopback origin during the exercises. The installed service used bundled libraries and datasets. No OS network adapter was disabled. |
 | Input and model coverage | The regression suite covers CSV, XLSX, JSON, invalid input, cleaning, statistics, saved dashboards, all five ML task families and model lifecycle. Installed smoke tests exercised selected representative workflows. |
-| Platform builds | Workflow configured for Windows x64, macOS ARM64 and Intel, Ubuntu x64. No remote runs were triggered. |
-| Repository | Empty local history initialized on main, origin points to the existing public repository. A read-only branch listing returned no remote heads. Git Credential Manager listed rohitsnair22. GitHub CLI was unavailable. Write permission has not been exercised. The 111 staged files passed the whitespace check and a scan for common credential patterns and personal paths. Only fictional sample datasets are staged. |
+| Platform builds | Windows x64, macOS ARM64, macOS Intel and Ubuntu x64 passed their native jobs. [Build log](https://github.com/rohitsnair22/DataLens/actions/runs/52065981918). |
+| Publication | Release assets matched the verified SHA-256 manifest. All six download URLs were checked after publication. |
 
-## Release materials
+## Verification limits
 
-The release/v1.0.0 directory contains the 217,779,431-byte Windows installer, SHA256SUMS.txt and copies of the release notes and verification record. The installer SHA-256 is 231e3f40dbb4cc62bdb6828d78c1ca09d47f44dac1a18aeb1e69c6716b7b6cb3. It is excluded from source control. The build and publication guide contains the exact native build commands, review steps, first push and gated draft-release procedure. See docs/release-notes.md for installation, upgrade and uninstall instructions. The draft workflow requires the expected five platform installers.
-
-## Remaining gates
-
-- Run native macOS and Linux builds, test their installation, offline operation and removal, and confirm supported host ranges. The Windows test used an existing development machine. A separate clean-machine Windows install and interactive checks of OS printing, save dialogs and shortcuts remain manual.
-- Confirm distributor rights to all original contributions and review the native notices for each platform. The project already carried an MIT license. Dependencies retain their upstream terms.
-- Windows builds are unsigned. No Apple signing or notarization was performed. Smart Insights and a portable Windows executable are outside this candidate.
-- Approve the initial source push, version tag and public release separately as needed. Only verified artifacts should be attached to a public release.
+The Windows installer was tested locally. Native CI tested the backend staged inside the macOS and Linux application bundles. Interactive installation, Gatekeeper behavior and removal on end-user macOS and Linux systems remain manual checks. Windows SmartScreen reputation and compatibility with additional Linux distributions remain unverified. The installers are unsigned, and the macOS builds are unnotarized. Smart Insights is Coming Soon.
 
 ## Implementation choices
 

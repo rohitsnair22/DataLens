@@ -10,7 +10,7 @@ Use the installer matching your CPU and operating system. The Windows installer 
 
 Match each file's SHA-256 to SHA256SUMS.txt. On Windows, run `Get-FileHash .\DataLens-Setup-v1.0.0-x64.exe -Algorithm SHA256`. Use `shasum -a 256 -c SHA256SUMS.txt` on macOS or `sha256sum -c SHA256SUMS.txt` on Linux in a directory containing the listed files.
 
-The candidate builds are unsigned. Windows may show a SmartScreen reputation warning. Managed devices may block installation. macOS Gatekeeper may block the unsigned app. A trusted public macOS distribution needs Developer ID signing, hardened runtime, Apple notarization and stapling. Verify the source and digest before installation.
+These installers are unsigned. Windows may show a SmartScreen reputation warning. Managed devices may block installation. macOS Gatekeeper may block the unsigned app. A trusted public macOS distribution needs Developer ID signing, hardened runtime, Apple notarization and stapling. Verify the source and digest before installation.
 
 ## Storage and upgrades
 
@@ -18,4 +18,9 @@ Settings shows the data directory and offers a consistent SQLite backup containi
 
 ## Limits
 
-Training defaults to 10,000 rows and one CPU job. Settings supports up to four concurrent jobs. DataLens reads datasets into memory. Reports use saved dataset versions. Working edits are listed separately until saved. The report records predictions made with this version. PDF uses the print workflow. Chart Studio exports individual graphics as PNG or SVG. Experimental results depend on the data, split and software versions. Smart Insights remains reserved. All installers need platform verification before public distribution.
+Training defaults to 10,000 rows and one CPU job. Settings supports up to four concurrent jobs. DataLens reads datasets into memory. Reports use saved dataset versions. Working edits are listed separately until saved. The report records predictions made with this version. PDF uses the print workflow. Chart Studio exports individual graphics as PNG or SVG. Experimental results depend on the data, split and software versions. Smart Insights is Coming Soon in a future update.
+
+
+## Verification
+
+The Windows installer passed installation, desktop workflow and removal tests. Both native macOS builds and the Linux x64 build passed the bundled-service smoke tests. Interactive installer checks on macOS and Linux remain manual. [Native build results](https://github.com/rohitsnair22/DataLens/actions/runs/52065981918). [Package and checksum verification](https://github.com/rohitsnair22/DataLens/actions/runs/52094861924).
