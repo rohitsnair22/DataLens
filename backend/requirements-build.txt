@@ -1,0 +1,4 @@
+-r requirements.txt
+pyinstaller==6.19.0
+pillow==12.2.0
+-c constraints-build.txt

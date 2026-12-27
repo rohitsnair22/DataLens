@@ -1,0 +1,203 @@
+.ml,
+.mlPanel,
+.mlResult,
+.mlCard {
+  display: grid;
+  gap: 15px;
+  min-width: 0;
+}
+.mlBar,
+.mlFoot,
+.mlRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.mlPanel,
+.mlCard,
+.mlResult {
+  padding: 18px;
+}
+.mlPanel h2 {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.mlPanel h2 svg {
+  width: 17px;
+}
+.ml label {
+  font-size: 12px;
+  display: grid;
+  gap: 5px;
+}
+.ml input:not([type="checkbox"]),
+.ml textarea {
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--text);
+  border-radius: 6px;
+  padding: 7px 10px;
+  width: 100%;
+  min-width: 0;
+}
+.ml button,
+.ml a,
+.ml small,
+.ml p {
+  font-size: 12px;
+}
+.ml a,
+.ml .chosen strong {
+  color: var(--accent);
+}
+.ml .secondary,
+.ml .primary {
+  justify-self: start;
+}
+.mlMetrics,
+.taskGrid,
+.mlInputs,
+.mlGraphs {
+  display: grid;
+  gap: 14px;
+}
+.mlMetrics {
+  grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+  padding: 14px;
+}
+.mlMetrics > div {
+  padding: 4px 12px;
+  border-left: 2px solid var(--border);
+}
+.mlMetrics b,
+.mlMetrics small {
+  display: block;
+}
+.mlMetrics b {
+  font-size: 20px;
+}
+.mlMetrics small,
+.ml small {
+  color: var(--sub);
+}
+.taskGrid {
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+}
+.taskGrid > button {
+  display: grid;
+  justify-items: start;
+  align-content: start;
+  text-align: left;
+  padding: 13px;
+  border: 1px solid var(--border);
+  background: var(--inset);
+  gap: 6px;
+}
+.taskGrid svg {
+  height: 16px;
+  color: var(--accent);
+}
+.taskGrid .chosen {
+  border-color: var(--accent);
+  background: var(--accbg);
+}
+.mlSteps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+.mlSteps span {
+  font-size: 11px;
+  padding: 4px 8px;
+  border-radius: 5px;
+  color: var(--mute);
+}
+.mlSteps .now {
+  color: var(--accent);
+  background: var(--accbg);
+}
+.mlSteps .done {
+  color: var(--text);
+}
+.mlInputs,
+.mlGraphs {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.mlInputs fieldset,
+.mlCard,
+.mlGraph {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 12px;
+  min-width: 0;
+}
+.mlGraph h3,
+.mlPanel h3 {
+  font-size: 14px;
+  font-weight: 600;
+}
+.mlChecks {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.mlChecks label {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 8px;
+  border: 1px solid var(--border);
+  border-radius: 5px;
+}
+.mlFoot {
+  justify-content: flex-end;
+  border-top: 1px solid var(--line);
+  padding-top: 12px;
+}
+.ml pre {
+  overflow: auto;
+  font-size: 11px;
+  max-height: 350px;
+}
+.ml .mlPanel .mlPanel {
+  border: 0;
+  padding: 0;
+}
+.mlRow {
+  border-top: 1px solid var(--line);
+  padding-top: 12px;
+}
+.ml .segments {
+  justify-self: start;
+  margin: 0;
+}
+.ml .scroll {
+  overflow: auto;
+}
+.ml button:disabled {
+  opacity: 0.45;
+}
+.ml select {
+  max-width: 100%;
+}
+.ml progress {
+  height: 8px;
+}
+.mldetails summary {
+  cursor: pointer;
+}
+@media (max-width: 740px) {
+  .mlInputs,
+  .mlGraphs {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .mlPanel {
+    padding: 13px;
+  }
+  .taskGrid {
+    grid-template-columns: repeat(auto-fit, minmax(142px, 1fr));
+  }
+}

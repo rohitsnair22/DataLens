@@ -1,0 +1,15 @@
+{
+  "name": "datalens-desktop",
+  "productName": "DataLens",
+  "version": "1.0.0",
+  "description": "Offline data analytics and machine learning",
+  "author": "Rohit S Nair <rohitsnair22@users.noreply.github.com>",
+  "homepage": "https://github.com/rohitsnair22/DataLens",
+  "license": "MIT",
+  "private": true,
+  "main": "main.cjs",
+  "devDependencies": {
+    "electron": "45.8.2",
+    "electron-builder": "26.18.0"
+  }
+}

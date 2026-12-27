@@ -1,0 +1,39 @@
+appId: io.github.rohitsnair22.datalens
+productName: DataLens
+directories:
+  output: ../release/v1.0.0
+  buildResources: assets
+files:
+  - main.cjs
+  - package.json
+extraResources:
+  - from: ../.local/backend/datalens-service
+    to: backend
+  - from: ../.local/notices
+    to: notices
+win:
+  icon: assets/icon.ico
+  target: nsis
+  signExecutable: false
+nsis:
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: always
+  runAfterFinish: false
+  artifactName: DataLens-Setup-v${version}-${arch}.exe
+mac:
+  icon: assets/icon.icns
+  identity: null
+  category: public.app-category.productivity
+  target: dmg
+  artifactName: DataLens-v${version}-mac-${arch}.dmg
+linux:
+  icon: assets
+  target: [AppImage, deb]
+  category: Science
+appImage:
+  artifactName: DataLens-v${version}-linux-x86_64.AppImage
+deb:
+  artifactName: DataLens-v${version}-linux-amd64.deb
+publish: null

@@ -1,0 +1,125 @@
+.clean {
+  display: grid;
+  gap: 15px;
+}
+.clean .metrics {
+  margin-bottom: 0;
+}
+.workbar,
+.params,
+.colpick {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.workbar {
+  justify-content: space-between;
+}
+.clean .segments {
+  margin: 0;
+  flex-wrap: wrap;
+}
+.cleanpanel {
+  padding: 20px;
+  display: grid;
+  gap: 14px;
+}
+.cleanpanel h2 {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.clean label,
+.clean input,
+.clean select {
+  font-size: 12px;
+}
+.params label,
+.clean dialog label {
+  display: grid;
+  gap: 5px;
+}
+.clean input:not([type="checkbox"]) {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  color: var(--text);
+  padding: 6px 9px;
+}
+.clean input[type="checkbox"] {
+  accent-color: var(--accent);
+}
+.colpick {
+  margin: 10px 0;
+}
+.colpick label {
+  padding: 6px 9px;
+  background: var(--inset);
+  border-radius: 5px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.colpick small {
+  color: var(--mute);
+  font-size: 10px;
+}
+.clean p,
+.clean button {
+  font-size: 12px;
+}
+.clean button:disabled {
+  opacity: 0.45;
+}
+.clean article {
+  padding: 12px 0;
+  border-top: 1px solid var(--line);
+}
+.clean article button {
+  margin: 6px 6px 0 0;
+}
+.compare {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.clean pre {
+  overflow: auto;
+}
+.cleanmsg {
+  color: var(--accent);
+}
+.clean .scroll {
+  max-height: 370px;
+}
+.clean a.secondary {
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+}
+.clean dialog .actions {
+  margin-top: 15px;
+}
+@media (max-width: 700px) {
+  .compare {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .cleanpanel {
+    padding: 13px;
+  }
+  .clean meter {
+    max-width: 55px;
+  }
+}
+.measure > div {
+  display: grid;
+  align-items: center;
+  grid-template-columns: 60px 1fr 60px;
+  gap: 10px;
+  font-size: 12px;
+}
+.measure meter {
+  width: 100%;
+  max-width: none;
+}
